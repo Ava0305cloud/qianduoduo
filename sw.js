@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qianduoduo-v0.2-ios-unlock-button-fix';
+const CACHE_NAME = 'qianduoduo-v0.2-visible-unlock-action';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
