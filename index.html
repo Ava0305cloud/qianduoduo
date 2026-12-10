@@ -1,5 +1,63 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f2f7"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="钱多多"><title>钱多多</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f2f2f7;color:#172337;font:16px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:650px;margin:auto;padding:24px 16px 110px}h1{font-size:32px;margin:8px 0 20px}h2{font-size:19px}section{background:white;border-radius:20px;padding:18px;margin:14px 0}button,input,select{font:inherit;border:0;border-radius:10px;padding:11px;background:#eef1f6;color:inherit;min-width:0}button{cursor:pointer;color:#1764cb}button.primary{background:#1764cb;color:white;width:100%;font-weight:600}input[type=number]{width:140px;text-align:right}input[type=date]{max-width:100%}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #e8ebef}.line:last-child{border:0}.hero{background:linear-gradient(135deg,#17324d,#315d88);color:white}.amount{font-size:36px;font-weight:650;letter-spacing:-1px;margin:12px 0;overflow-wrap:anywhere}.muted{color:#8190a0;font-size:13px}.hero .muted{color:#c6d5e6}nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(20px);display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid #ddd}nav button{background:none;flex:1;max-width:160px;font-size:13px;color:#8190a0}nav button.active{color:#1764cb;font-weight:700}nav span{display:block;font-size:22px}svg{width:100%;height:auto}.bar{height:8px;background:#e8edf5;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#5788c7}dialog{border:0;border-radius:22px;width:min(94%,560px);max-height:90dvh;padding:20px;color:inherit;background:white}dialog::backdrop{background:#0006}label{display:block;margin:10px 0} .stack input{width:100%;margin:5px 0}.danger{color:#d43b43}.actions{display:flex;gap:14px;margin-top:20px;align-items:center}.actions button{flex:1;min-height:46px}.actions .primary{width:auto}.secondary{background:#eef1f6;color:#526174}dialog form h2{margin:2px 0 18px}dialog form .line{padding:13px 0}dialog form input[type=number]{width:145px;min-height:44px;background:#f1f3f7} @media(prefers-color-scheme:dark){body{background:#101114;color:#e8edf5}section,dialog{background:#202329}nav{background:#202329ed}button,input,select{background:#303640;color:#b4d3ff}.line{border-color:#343a42}}
+
+/* QianDuoDuo VI UI polish */
+main{padding:22px 16px calc(120px + env(safe-area-inset-bottom))}
+.settings-categories .line{gap:8px;min-width:0;padding:12px 0}
+.settings-categories .line span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:560}
+.settings-categories .line button{height:36px;min-width:50px;padding:0 11px;border:1px solid #e4eaf2;background:#f7f9fc;border-radius:11px;color:#526780;font-size:13px;font-weight:600;white-space:nowrap}
+.settings-categories .line button:nth-of-type(2){width:36px;min-width:36px;padding:0;font-size:17px}
+.settings-categories .line button:last-of-type{color:#bd5960}
+.add-category{margin-top:14px;padding:11px 16px;border-radius:12px;background:#edf4ff;color:#1764cb;font-weight:650}
+.date-trigger{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 14px;border:1px solid #dce6f3;border-radius:13px;background:#f7faff;color:#244b79;font-size:15px;font-weight:650}
+.date-trigger .date-chevron{color:#8196b1;font-size:13px}
+.date-field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px}
+#caldlg{width:min(92vw,370px);max-width:370px;padding:20px;border:1px solid #edf0f5;border-radius:25px;background:#fff;color:#172337;box-shadow:0 22px 70px #1723372b}
+#caldlg::backdrop{background:#17233766;backdrop-filter:blur(3px)}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.calendar-title{font-size:18px;font-weight:750}
+.calendar-nav{width:38px;height:38px;padding:0;border-radius:12px;background:#f0f5fc;color:#315d88;font-size:24px;line-height:1}
+.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar-weekdays{margin-bottom:7px;color:#8a98a9;font-size:12px;font-weight:650}
+.calendar-weekdays span{padding:5px 0}
+.calendar-day{display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;border-radius:13px;background:transparent;color:#27384d;font-size:14px;font-weight:550}
+.calendar-day.outside{color:#b8c1cd}
+.calendar-day.today:not(.selected){outline:1.5px solid #8fb4e8;background:#f3f8ff;color:#1764cb}
+.calendar-day.selected{background:#1764cb;color:white;box-shadow:0 4px 10px #1764cb35}
+.calendar-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #edf0f4}
+.calendar-footer button{padding:9px 14px;border-radius:11px;font-size:14px;font-weight:650}
+.calendar-footer .today-action{background:#edf4ff;color:#1764cb}
+.calendar-footer .cancel-action{background:#f2f4f7;color:#68788c}
+@media(max-width:480px){
+main{padding:18px 13px calc(94px + env(safe-area-inset-bottom))}
+h1{font-size:28px;margin:6px 0 16px}
+section{padding:16px;margin:12px 0;border-radius:18px}
+nav{justify-content:stretch;padding:6px 7px calc(6px + env(safe-area-inset-bottom))}
+nav button{max-width:none;min-height:58px;padding:5px 2px;font-size:12px}
+nav span{font-size:21px;margin-bottom:2px}
+.settings-categories .line{gap:6px;padding:11px 0}
+.settings-categories .line button{height:34px;min-width:46px;padding:0 8px;font-size:12px}
+.settings-categories .line button:nth-of-type(2){width:34px;min-width:34px}
+.date-trigger{min-height:40px;padding:8px 11px;font-size:14px}
+#caldlg{padding:17px;border-radius:23px}
+.calendar-weekdays,.calendar-grid{gap:4px}
+.calendar-day{border-radius:11px}
+}
+@media(prefers-color-scheme:dark){
+.settings-categories .line button{background:#2b313b;border-color:#3b4552;color:#c2d3e8}
+.settings-categories .line button:last-of-type{color:#f09a9f}
+.add-category{background:#203754;color:#a9ccff}
+.date-trigger{background:#202c3b;border-color:#35465c;color:#d1e2fa}
+.date-trigger .date-chevron{color:#9bb0ca}
+#caldlg{background:#202329;color:#e8edf5;border-color:#343a42}
+.calendar-nav{background:#303a48;color:#b9d5fa}
+.calendar-day{color:#e3eaf4}
+.calendar-day.outside{color:#657080}
+.calendar-day.today:not(.selected){background:#24354a;color:#9fc5ff}
+.calendar-footer{border-color:#343a42}
+.calendar-footer .today-action{background:#203754;color:#a9ccff}
+.calendar-footer .cancel-action{background:#303640;color:#c1cad6}
+}
 </style><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog><script>
 const $=s=>document.querySelector(s), today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>hidden?'••••••':'¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});let hidden=false,tab=0,day=today(),period='all',db, data={cats:['银行卡','支付宝','微信钱包','基金','股票','公积金','其他资产'].map((name,i)=>({id:'c'+i,name,active:true})),records:[]},cfg={url:'https://rfqxnjdwndkftdszdsze.supabase.co',key:'sb_publishable_AB8J-HALShceAyjPRiAisw_lNAgcv7G'},session=JSON.parse(localStorage.getItem('qdd-session')||'null'),syncStatus='尚未同步';let lastCloudUpdatedAt=null,cloudPollTimer=null,cloudListenersBound=false;const sum=r=>Object.values(r?.values||{}).reduce((a,b)=>a+Number(b),0), sorted=()=>[...data.records].sort((a,b)=>a.date.localeCompare(b.date)), latest=d=>sorted().filter(r=>r.date<=d).at(-1), uid=()=>crypto.randomUUID();
 function openDB(){return new Promise((res,rej)=>{let q=indexedDB.open('qianduoduo',1);q.onupgradeneeded=()=>q.result.createObjectStore('state');q.onsuccess=()=>{db=q.result;let r=db.transaction('state').objectStore('state').get('data');r.onsuccess=()=>{if(r.result)data=r.result;res()};r.onerror=rej};q.onerror=rej})}function persist(){return new Promise((res,rej)=>{let t=db.transaction('state','readwrite');t.objectStore('state').put(data,'data');t.oncomplete=res;t.onerror=rej})}async function save(){data._updatedAt=new Date().toISOString();await persist();render();if(session){syncStatus='正在同步…';render();try{await push();syncStatus='已自动同步 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});await persist();render()}catch(e){syncStatus='云同步失败';render();alert('本地已保存，但云同步失败：'+e.message)}}}
