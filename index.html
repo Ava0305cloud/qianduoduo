@@ -117,8 +117,12 @@ nav span{font-size:21px;margin-bottom:2px}
 .cat-swipe-content{position:relative;z-index:2;margin:0;background:#fff;transition:transform .2s ease}
 .cat-swipe.revealed .cat-swipe-content{transform:translateX(-82px)}
 @media(prefers-color-scheme:dark){.chart-tooltip{background:#252d38;border-color:#3a4554;color:#e1eaf5;box-shadow:0 5px 18px #0005}.chart-tooltip span{color:#a9ccff}.cat-swipe{border-color:#343a42}.cat-swipe-content{background:#202329}.cat-swipe-delete,.cat-swipe-delete button{background:#b93f49}}
-.lock-auto-hint{margin-top:10px;color:#8492a5;font-size:12px;text-align:center;letter-spacing:.2px}
-</style><div id="lockscreen" role="dialog" aria-modal="true" aria-labelledby="lock-title"><form class="lock-card" id="unlock-form"><div class="lock-mark">钱</div><h1 id="lock-title">钱多多已锁定</h1><p>请输入本机访问密码，输入正确后将自动进入。</p><input id="unlock-password" type="password" autocomplete="current-password" placeholder="输入访问密码" required><div class="lock-auto-hint">无需点击解锁按钮</div><button type="submit" aria-label="验证访问密码" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">解锁</button><div id="lock-error" aria-live="polite"></div></form></div><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog><dialog id="caldlg"></dialog><script>
+
+.lock-card .lock-submit{position:static;width:100%;height:48px;margin-top:12px;padding:0 16px;border:0;border-radius:13px;background:#1764cb;color:#fff;font-size:15px;font-weight:700;clip:auto;overflow:visible}
+.lock-card .lock-submit:active{transform:scale(.985);opacity:.92}
+.lock-auto-hint{margin:10px 0 2px;color:#8492a5;font-size:12px;text-align:center;letter-spacing:.2px}
+
+</style><div id="lockscreen" role="dialog" aria-modal="true" aria-labelledby="lock-title"><form class="lock-card" id="unlock-form"><div class="lock-mark">钱</div><h1 id="lock-title">钱多多已锁定</h1><p>请输入本机访问密码，输入正确后将自动进入。</p><input id="unlock-password" type="password" autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="输入访问密码" required><div class="lock-auto-hint">输入正确后自动进入，也可点击下方按钮</div><button type="submit" class="lock-submit">解锁进入</button><div id="lock-error" aria-live="polite"></div></form></div><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog><dialog id="caldlg"></dialog><script>
 const $=s=>document.querySelector(s), today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>hidden?'••••••':'¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});let hidden=false,tab=0,day=today(),period='all',analysisStart='',analysisEnd='',db, data={cats:['银行卡','支付宝','微信钱包','基金','股票','公积金','其他资产'].map((name,i)=>({id:'c'+i,name,active:true})),records:[]},cfg={url:'https://rfqxnjdwndkftdszdsze.supabase.co',key:'sb_publishable_AB8J-HALShceAyjPRiAisw_lNAgcv7G'},session=JSON.parse(localStorage.getItem('qdd-session')||'null'),syncStatus='尚未同步';const APP_LOCK_SALT='qdd-app-lock-salt',APP_LOCK_HASH='qdd-app-lock-hash',isIOSStandalonePWA=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!!(navigator.standalone||window.matchMedia('(display-mode: standalone)').matches);let appLockEnabled=!!(localStorage.getItem(APP_LOCK_SALT)&&localStorage.getItem(APP_LOCK_HASH));let lastCloudUpdatedAt=null,cloudPollTimer=null,cloudListenersBound=false;const sum=r=>Object.values(r?.values||{}).reduce((a,b)=>a+Number(b),0), sorted=()=>[...data.records].sort((a,b)=>a.date.localeCompare(b.date)), latest=d=>sorted().filter(r=>r.date<=d).at(-1), uid=()=>crypto.randomUUID();
 function openDB(){return new Promise((res,rej)=>{let q=indexedDB.open('qianduoduo',1);q.onupgradeneeded=()=>q.result.createObjectStore('state');q.onsuccess=()=>{db=q.result;let r=db.transaction('state').objectStore('state').get('data');r.onsuccess=()=>{if(r.result)data=r.result;res()};r.onerror=rej};q.onerror=rej})}function persist(){return new Promise((res,rej)=>{let t=db.transaction('state','readwrite');t.objectStore('state').put(data,'data');t.oncomplete=res;t.onerror=rej})}async function save(){data._updatedAt=new Date().toISOString();await persist();render();if(session){syncStatus='正在同步…';render();try{await push();syncStatus='已自动同步 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});await persist();render()}catch(e){syncStatus='云同步失败';render();alert('本地已保存，但云同步失败：'+e.message)}}}
 
@@ -170,21 +174,30 @@ async function verifyAppPassword(password){let saltText=localStorage.getItem(APP
 function clearTransientDialogs(){let d=$('#dlg'),c=$('#caldlg');if(d?.open)d.close();if(c?.open)c.close();if(d)d.innerHTML='';if(c)c.innerHTML=''}
 function lockApp(){if(!isIOSStandalonePWA||!appLockEnabled)return;clearTransientDialogs();$('#lockscreen').style.display='flex';$('#unlock-password').value='';$('#lock-error').textContent=''}
 function unlockApp(){
- let form=$('#unlock-form'),input=$('#unlock-password'),checkId=0;
- const enter=()=>{$('#lockscreen').style.display='none';$('#lock-error').textContent='';input.value=''};
- const verifyCurrent=async(showError)=>{
+ let form=$('#unlock-form'),input=$('#unlock-password'),checkId=0,verifyTimer=null;
+ const enter=()=>{$('#lockscreen').style.display='none';$('#lock-error').textContent='';input.value='';if(verifyTimer)clearTimeout(verifyTimer)};
+ const verifyCurrent=async()=>{
   let value=input.value,id=++checkId;
-  if(value.length<4){if(showError)$('#lock-error').textContent='请输入至少4位密码';return false}
+  if(value.length<4){$('#lock-error').textContent='请输入至少4位密码';return false}
+  $('#lock-error').textContent='正在验证…';
   try{
    let valid=await verifyAppPassword(value);
    if(id!==checkId||input.value!==value)return false;
    if(valid){enter();return true}
-   if(showError){$('#lock-error').textContent='密码不正确，请重试';input.value='';checkId++;input.focus()}
+   $('#lock-error').textContent='密码不正确，请检查后重试';
    return false;
-  }catch(err){if(id===checkId&&showError)$('#lock-error').textContent='暂时无法验证密码，请重试';return false}
+  }catch(err){
+   if(id===checkId)$('#lock-error').textContent='验证暂时失败，请点击「解锁进入」重试';
+   return false;
+  }
  };
- input.oninput=()=>{if(input.value.length>=4){$('#lock-error').textContent='';verifyCurrent(false)}else{$('#lock-error').textContent=''}};
- form.onsubmit=async e=>{e.preventDefault();await verifyCurrent(true)};
+ input.oninput=()=>{
+  $('#lock-error').textContent='';
+  if(verifyTimer)clearTimeout(verifyTimer);
+  if(input.value.length>=4)verifyTimer=setTimeout(()=>verifyCurrent(),450);
+ };
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(verifyTimer)clearTimeout(verifyTimer);verifyCurrent()}};
+ form.onsubmit=async e=>{e.preventDefault();if(verifyTimer)clearTimeout(verifyTimer);await verifyCurrent()};
 }
 async function saveAppPassword(){let current=$('#lock-current').value,next=$('#lock-new').value,confirm=$('#lock-confirm').value;if(appLockEnabled&&!await verifyAppPassword(current)){alert('当前密码不正确');return}if(next.length<4){alert('新密码至少需要4位');return}if(next!==confirm){alert('两次输入的新密码不一致');return}try{let salt=crypto.getRandomValues(new Uint8Array(16)),hash=await hashAppPassword(next,salt);localStorage.setItem(APP_LOCK_SALT,bytesToBase64(salt));localStorage.setItem(APP_LOCK_HASH,hash);appLockEnabled=true;alert('本机访问密码已设置');render()}catch(e){alert('设置失败：当前浏览器不支持安全密码存储')}}
 async function disableAppPassword(){let current=$('#lock-current').value;if(!await verifyAppPassword(current)){alert('请输入正确的当前密码');return}localStorage.removeItem(APP_LOCK_SALT);localStorage.removeItem(APP_LOCK_HASH);appLockEnabled=false;alert('本机访问密码已关闭');render()}
