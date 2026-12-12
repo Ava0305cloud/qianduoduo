@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qianduoduo-v0.2-web-access-lock';
+const CACHE_NAME = 'qianduoduo-v0.2-account-isolation';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
